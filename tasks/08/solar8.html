@@ -1,0 +1,687 @@
+<html>
+
+<head>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+	<style>
+		body {
+			font-family: "Orbitron", sans-serif;
+			font-optical-sizing: auto;
+			font-weight: 400;
+			font-style: normal;
+			background-color: black;
+			color: white;
+			overflow-x: hidden;
+		}
+
+		#system {
+			width: 100vh;
+			margin: 0 auto;
+		}
+
+		#system>div {
+			height: 30vh;
+			margin-bottom: 10vh;
+		}
+
+		div.object {
+			display: flex;
+			height: 100%;
+			max-height: 30vh;
+		}
+
+		div.object>div {
+			flex: 1;
+			max-height: 30vh;
+		}
+
+		div.object h3 {
+			margin-top: 0;
+		}
+
+		div.thumb {
+			background-repeat: no-repeat;
+			background-position: left;
+			background-size: contain;
+			transition: 5s;
+		}
+
+		p {
+			font-size: 80%;
+			width: 50vh;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		a,
+		a:hover,
+		a:visited {
+			color: red;
+			text-decoration: none;
+			font-size: 80%;
+			font-weight: bold;
+		}
+
+		.distance div.thumb {
+			position: relative;
+			top: 0;
+			left: 15vh;
+			order: 1;
+			width: fit-content;
+		}
+
+		#system.distance>div {
+			height: 8vh;
+			margin-bottom: 0;
+		}
+
+		.distance h2 {
+			font-size: 120%;
+			margin-bottom: 0px;
+		}
+
+		.distance div.object h3 {
+			margin-bottom: 0;
+		}
+
+		.distance p,
+		.distance a {
+			display: none;
+		}
+
+		.distance .specs {
+			font-size: 50%;
+			position: absolute;
+		}
+
+		.size {
+			overflow: hidden;
+
+			&>div {
+				opacity: 0;
+				position: absolute;
+
+				&:not("#sun") h2 {
+					font-size: 10px;
+				}
+			}
+
+			.object {
+				justify-content: center;
+			}
+
+			.thumb {
+				flex: none;
+				z-index: 100;
+			}
+
+			h2 {
+				font-size: 10px;
+				text-align: center;
+			}
+
+			#sun {
+				position: relative;
+				opacity: 1 !important;
+
+				.thumb {
+					position: fixed;
+					top: 10vh;
+					left: 32vh !important;
+					width: 100vw;
+					height: 100vh;
+					max-height: none;
+					z-index: -1 !important;
+					transition: 5s;
+				}
+
+				h2 {
+					position: absolute;
+					left: 50%;
+					transform: translateX(-50%);
+					font-size: 28px;
+				}
+			}
+
+			.specs {
+				display: none;
+			}
+		}
+
+		.stats {
+			display: none;
+		}
+
+		@keyframes rotate {
+			100% {
+				transform: rotate(-360deg);
+			}
+		}
+
+		@keyframes reverse-rotate {
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+
+		#system.orbit {
+			position: relative;
+			width: 100vh;
+			height: 100vh;
+		}
+
+		#system.orbit>div {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			width: 100vh;
+			height: 1px;
+			margin: 0;
+			animation-name: rotate;
+			animation-timing-function: linear;
+			animation-iteration-count: infinite;
+		}
+
+		.orbit div.object {
+			display: block;
+			position: absolute;
+			top: -2.5vh;
+			width: 5vh;
+			height: 5vh;
+			max-height: none;
+		}
+
+		.orbit div.thumb {
+			width: 5vh;
+			height: 5vh;
+			max-height: none;
+			background-size: contain;
+			background-position: center;
+			background-repeat: no-repeat;
+			font-size: 10px;
+			text-align: center;
+			animation-name: reverse-rotate;
+			animation-timing-function: linear;
+			animation-iteration-count: infinite;
+		}
+
+		.orbit h2,
+		.orbit div.specs {
+			display: none;
+		}
+
+		.orbit .stats {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			width: 32%;
+			gap: 0 10px;
+		}
+
+		@keyframes rotate {
+			100% {
+				transform: rotate(-360deg);
+			}
+		}
+
+		#system.threed {
+			position: absolute;
+			top: 25vh;
+			transform: rotateX(38deg) translateZ(-300px);
+			transform-style: preserve-3d;
+
+			h1 {
+				padding-left: 28vh;
+				top: -60vh;
+				position: relative;
+			}
+
+			select {
+				top: -56vh;
+				position: relative;
+				margin-right: -28vh;
+			}
+		}
+
+		#system.threed>div {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			width: 100vh;
+			height: 1px;
+			margin: 0;
+			/* animation-name: rotate; */
+			animation-timing-function: linear;
+			animation-iteration-count: infinite;
+		}
+
+		.threed div.object {
+			display: block;
+			position: absolute;
+			top: -2.5vh;
+			width: 5vh;
+			height: 5vh;
+			max-height: none;
+		}
+
+		.threed div.thumb {
+			width: 5vh;
+			height: 5vh;
+			max-height: none;
+			background-size: contain;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		.threed h2,
+		.threed div.specs {
+			display: none;
+		}
+	</style>
+	<script>
+		window.addEventListener('DOMContentLoaded', distanceInit, false);
+		window.addEventListener('DOMContentLoaded', radiusInit, false);
+		window.addEventListener('DOMContentLoaded', orbitInit, false);
+		window.addEventListener('DOMContentLoaded', threedInit, false);
+		window.addEventListener('DOMContentLoaded', storeOriginalBackgrounds, false);
+		window.addEventListener('DOMContentLoaded', () => {
+			var select = document.querySelector('#mode-select');
+
+			select.addEventListener('change', function () {
+				resetModeStyles();
+
+				if (this.value === 'distance') {
+					distance();
+				}
+				else if (this.value === 'size') {
+					enlargeSun();
+				}
+				else if (this.value === 'orbit') {
+					orbit();
+				}
+				else if (this.value === 'threed') {
+					threed();
+				}
+				else {
+					document.querySelector('#system').className = '';
+				}
+			});
+		}, false);
+
+		function distance() {
+			document.querySelector('#system').className = 'distance';
+			distanceInit();
+			window.setTimeout(setDistance, 100);
+		}
+
+		function enlargeSun() {
+			document.querySelector('#system').className = 'size';
+			radiusInit();
+			window.setTimeout(setRadius, 100);
+		}
+
+		function orbit() {
+			document.querySelector('#system').className = 'orbit';
+			orbitInit();
+			window.setTimeout(setOrbit, 100);
+		}
+
+		function threed() {
+			document.querySelector('#system').className = 'threed';
+			var obj = document.querySelectorAll('#system > div');
+			var days = [];
+
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[2].textContent.split(' ');
+				var n = Number(s[1]) || 0;
+				days.push(n);
+			}
+
+			for (var i = 0; i < obj.length; i++) {
+				var t = obj[i].querySelector('.thumb');
+				obj[i].querySelector('.object').style.left = (50 + (i * 5) - 2.5) + 'vh';
+
+				if (i != 0) {
+					// duration based on index (avoid zero for the sun)
+					var dur = (days[i] / 365 * 10) + 's';
+					// apply to both the container and the thumb
+					obj[i].style.animationDuration = dur;
+					t.style.animationDuration = dur;
+					obj[i].style.animationTimingFunction = 'linear';
+					obj[i].style.animationIterationCount = 'infinite';
+					obj[i].style.animationName = 'orbit' + i;
+					const r = 50 + (i * 50) + 'px';
+					obj[i].style.transform = 'rotateY(0deg) translateZ(' + r + ')';
+					if (!document.getElementById('orbit-keyframes-' + i)) {
+						const h = '@keyframes orbit' + i + ' { 100% { transform: rotateY(-360deg) translateZ(' + r + '); } }';
+						var styleTag = document.createElement('style');
+						styleTag.id = 'orbit-keyframes-' + i;
+						styleTag.textContent = h;
+						document.head.appendChild(styleTag);
+					}
+				}
+			}
+		}
+
+		function clearOrbitLabels() {
+			var thumbs = document.querySelectorAll('#system .thumb');
+			for (var i = 0; i < thumbs.length; i++) {
+				thumbs[i].innerHTML = '';
+			}
+		}
+
+		function resetModeStyles() {
+			var thumbs = document.querySelectorAll('#system .thumb');
+			for (var i = 0; i < thumbs.length; i++) {
+				thumbs[i].innerHTML = '';
+				thumbs[i].style.width = '';
+				thumbs[i].style.height = '';
+				thumbs[i].style.background = '';
+
+				if (thumbs[i].dataset && thumbs[i].dataset.origBg) {
+					thumbs[i].style.backgroundImage = thumbs[i].dataset.origBg;
+				} else {
+					thumbs[i].style.backgroundImage = '';
+				}
+				thumbs[i].style.borderRadius = '';
+				thumbs[i].style.left = '';
+				thumbs[i].style.animationName = '';
+				thumbs[i].style.animationDuration = '';
+				thumbs[i].style.animationTimingFunction = '';
+				thumbs[i].style.animationIterationCount = '';
+			}
+
+			var objects = document.querySelectorAll('#system > div .object');
+			for (var j = 0; j < objects.length; j++) {
+				objects[j].style.left = '';
+				objects[j].style.transform = '';
+				objects[j].style.transition = '';
+				objects[j].style.opacity = '';
+				objects[j].style.animationName = '';
+				objects[j].style.animationDuration = '';
+				objects[j].style.animationTimingFunction = '';
+				objects[j].style.animationIterationCount = '';
+			}
+
+			var divs = document.querySelectorAll('#system > div');
+			for (var k = 0; k < divs.length; k++) {
+				divs[k].style.animationName = '';
+				divs[k].style.animationDuration = '';
+				divs[k].style.animationTimingFunction = '';
+				divs[k].style.animationIterationCount = '';
+				divs[k].style.transform = '';
+				divs[k].style.left = '';
+				divs[k].style.transition = '';
+				divs[k].style.opacity = '';
+			}
+
+			var dynStyles = document.querySelectorAll('style[id^="orbit-keyframes-"]');
+			for (var s = 0; s < dynStyles.length; s++) {
+				dynStyles[s].parentNode.removeChild(dynStyles[s]);
+			}
+		}
+
+		function distanceInit() {
+			var Mkms, obj;
+			obj = document.querySelectorAll('#system > div');
+			Mkms = [];
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[1].innerHTML.split(' ');
+				var n = Number(s[1]);
+				Mkms.push(n);
+			}
+
+			setDistance = function () {
+				var m = Mkms[Mkms.length - 1]; // The last planet is the farthest away
+				for (var i = 0; i < obj.length; i++) {
+					var n = Mkms[i] / m;
+					obj[i].querySelector('.thumb').style.left = (15 + (n * 85)) + 'vh';
+				}
+			}
+		}
+
+		function radiusInit() {
+			var kms, obj;
+			obj = document.querySelectorAll('#system > div');
+			kms = [];
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[0].innerHTML.split(' ');
+				var n = Number(s[1]);
+				kms.push(n);
+			}
+
+			setRadius = function () {
+				for (var i = 1; i < obj.length; i++) {
+					var n = (kms[i] / kms[0] * 85) + 'vh';
+					var e = obj[i].querySelector('.thumb');
+					e.style.backgroundImage = '';
+					e.style.width = n;
+					e.style.height = n;
+					e.style.background = "#fff";
+					e.style.borderRadius = "100%";
+					obj[i].style.transition = '3s';
+					obj[i].style.opacity = 1;
+					obj[i].style.left = 15 + ((i / kms.length) * 130) + "vh";
+				}
+			}
+		}
+
+		function orbitInit() {
+			var obj = document.querySelectorAll('#system > div');
+			var days = [];
+
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[2].textContent.split(' ');
+				var n = Number(s[1]) || 0;
+				days.push(n);
+			}
+
+			setOrbit = function () {
+				obj = document.querySelectorAll('#system > div');
+				for (var i = 0; i < obj.length; i++) {
+					var t = obj[i].querySelector('.thumb');
+					obj[i].querySelector('.object').style.left = (50 + (i * 5) - 2.5) + 'vh';
+					if (i != 0) {
+						t.innerHTML = obj[i].querySelector('h2').textContent;
+						var duration = (days[i] / 365 * 10) || 10;
+						obj[i].style.animationDuration = duration + 's';
+						t.style.animationDuration = duration + 's';
+					}
+				}
+			};
+		}
+
+		function threedInit() {
+			var obj;
+			let days = [];
+			obj = document.querySelectorAll('#system > div');
+
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[2].textContent.split(' ');
+				var n = Number(s[1]) || 0;
+				days.push(n);
+			}
+		}
+
+		function storeOriginalBackgrounds() {
+			var thumbs = document.querySelectorAll('#system .thumb');
+			for (var i = 0; i < thumbs.length; i++) {
+				var bg = thumbs[i].style.backgroundImage;
+				if (!bg || bg === '') {
+					bg = window.getComputedStyle(thumbs[i]).backgroundImage || '';
+				}
+				thumbs[i].dataset.origBg = bg;
+			}
+		}
+	</script>
+</head>
+
+<body>
+	<div id="system">
+		<select id="mode-select" name="mode" style="float:right;">
+			<option value="default" selected>Default</option>
+			<option value="distance">Distance</option>
+			<option value="size">Size</option>
+			<option value="orbit">Orbit</option>
+			<option value="threed">3D</option>
+		</select>
+
+		<h1>The Solar System</h1>
+
+		<div id="sun">
+			<h2>The Sun</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/sun.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 696000 km</h3>
+					<h3>Distance: 0 km</h3>
+					<h3>Orbit: 0 days</h3>
+					<p>Our Sun is a 4.5 billion-year-old yellow dwarf star – a hot glowing ball of hydrogen
+						and helium – at the center of our solar system. It’s about 93 million miles (150 million
+						kilometers) from Earth and it’s our solar system’s only star. Without the Sun’s energy,
+						life as we know it could not exist on our home planet.</p>
+					<a href="https://science.nasa.gov/sun/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="mercury">
+			<h2>Mercury</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/mercury.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 2440 km</h3>
+					<h3>Distance: 58 million km</h3>
+					<h3>Orbit: 88 days</h3>
+					<p>Mercury is the smallest planet in our solar system and nearest to the Sun.
+						It's only slightly larger than Earth's Moon. From the surface of Mercury, the
+						Sun would appear more than three times as large as it does when viewed from Earth,
+						and the sunlight would be as much as seven times brighter.</p>
+					<a href="https://science.nasa.gov/mercury/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="venus">
+			<h2>Venus</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/venus.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 6052 km</h3>
+					<h3>Distance: 108 million km</h3>
+					<h3>Orbit: 225 days</h3>
+					<p>Venus is the second planet from the Sun, and our closest planetary neighbor. It's
+						the hottest planet in our solar system, and is sometimes called Earth's twin.</p>
+					<a href="https://science.nasa.gov/venus/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="earth">
+			<h2>Earth</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/earth.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 6371 km</h3>
+					<h3>Distance: 150 million km</h3>
+					<h3>Orbit: 365 days</h3>
+					<p>Earth – our home planet – is the third planet from the Sun, and the fifth largest planet.
+						It's the only place we know of inhabited by living things.</p>
+					<a href="https://science.nasa.gov/earth/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="mars">
+			<h2>Mars</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/mars.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 3390 km</h3>
+					<h3>Distance: 228 million km</h3>
+					<h3>Orbit: 687 days</h3>
+					<p>Mars – the fourth planet from the Sun – is a dusty, cold, desert world with a very thin
+						atmosphere. This dynamic planet has seasons, polar ice caps, extinct volcanoes, canyons and
+						weather.</p>
+					<a href="https://science.nasa.gov/mars/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="jupiter">
+			<h2>Jupiter</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/jupiter.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 69911 km</h3>
+					<h3>Distance: 778 million km</h3>
+					<h3>Orbit: 4333 days</h3>
+					<p>Jupiter is a world of extremes. It's the largest planet in our solar system – if it
+						were a hollow shell, 1,000 Earths could fit inside. It's also the oldest planet, forming
+						from the dust and gases left over from the Sun's formation 4.6 billion years ago. But it
+						has the shortest day in the solar system, taking about 9.9 hours to spin around once on
+						its axis.</p>
+					<a href="https://science.nasa.gov/jupiter/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="saturn">
+			<h2>Saturn</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/saturn.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 58232 km</h3>
+					<h3>Distance: 1434 million km</h3>
+					<h3>Orbit: 10756 days</h3>
+					<p>Saturn is the sixth planet from the Sun, and the second-largest planet in our solar system.</p>
+					<a href="https://science.nasa.gov/saturn/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="uranus">
+			<h2>Uranus</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/uranus.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 25362 km</h3>
+					<h3>Distance: 2871 million km</h3>
+					<h3>Orbit: 30689 days</h3>
+					<p>Uranus is the seventh planet from the Sun, and it has the third largest diameter of
+						planets in our solar system. Uranus appears to spin sideways.</p>
+					<a href="https://science.nasa.gov/uranus/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="neptune">
+			<h2>Neptune</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/neptune.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 24622 km</h3>
+					<h3>Distance: 4500 million km</h3>
+					<h3>Orbit: 60195 days</h3>
+					<p>Neptune is the eighth and most distant planet in our solar system.</p>
+					<a href="https://science.nasa.gov/neptune/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="pluto">
+			<h2>Pluto</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/pluto.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 1188 km</h3>
+					<h3>Distance: 5906 million km</h3>
+					<h3>Orbit: 90560 days</h3>
+					<p>Pluto was once our solar system's ninth planet, but has been reclassified as a
+						dwarf planet. It's located in the Kuiper Belt.</p>
+					<a href="https://science.nasa.gov/dwarf-planets/pluto/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

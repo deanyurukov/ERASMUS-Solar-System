@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<style>
+</style>
+<script>
+    window.addEventListener('DOMContentLoaded', init, false);
+    var obj, kms, html, far, days;
+
+    function init() {
+        kms = JSON.parse(localStorage.getItem('kms'));
+        days = JSON.parse(localStorage.getItem('orbits'));
+
+        var c = ['yellow', 'grey', 'violet', 'blue', 'red', 'pink', 'brown', 'purple', 'green', 'white'];
+        var r = 30 / kms[0];
+        html = '<a-entity position="0 0 -45">';
+        html += '<a-sphere position="0 0 0" radius="6" material="color:' + c[0] + ';"></a-sphere>';
+        html += '</a-entity>';
+        for (var i = 1; i < kms.length; i++) {
+            var s = (kms[i] * r) + 0.3; // the radius of each planet
+            var z = 3.5 + (3.5 * i); // the position of each planet on the z-axis
+            html += `
+                <a-entity position="0 0 -45" animation="property: rotation; to: 0 360 0; dur: ${days[i] * 10}; easing: linear; loop: true;">
+                    <a-sphere position="0 0 ${z * 1.8}" radius="${s}" material="color: ${c[i]};">
+                        ${i === 6 ? `<a-ring position="0 0 0" rotation="60 0 0" color="#D8AE6D" radius-inner="${s}" radius-outer="${s * 1.5}"; side="double"; shader="flat";></a-ring>` : ""}
+                    </a-sphere>
+                </a-entity>
+            `;
+        }
+
+        document.querySelector('#system').innerHTML = html;
+    }
+</script>
+</head>
+
+<body>
+    <a-scene>
+        <a-entity id="assets"></a-entity>
+        <a-entity cursor="rayOrigin: mouse"></a-entity>
+        <a-entity id="system" position="0 0 0">
+            
+        </a-entity>
+        <a-camera id="camera" position="0 0 0"></a-camera>
+        <a-sky material="color: #000000;"></a-sky>
+    </a-scene>
+</body>
+
+</html>

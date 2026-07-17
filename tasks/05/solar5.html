@@ -1,0 +1,314 @@
+<html>
+
+<head>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+	<style>
+		body {
+			font-family: "Orbitron", sans-serif;
+			font-optical-sizing: auto;
+			font-weight: 400;
+			font-style: normal;
+			background-color: black;
+			color: white;
+		}
+
+		#system {
+			width: 100vh;
+			margin: 0 auto;
+		}
+
+		#system>div {
+			height: 30vh;
+			margin-bottom: 10vh;
+		}
+
+		div.object {
+			display: flex;
+			height: 100%;
+			max-height: 30vh;
+		}
+
+		div.object>div {
+			flex: 1;
+			max-height: 30vh;
+		}
+
+		div.object h3 {
+			margin-top: 0;
+		}
+
+		div.thumb {
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: contain;
+		}
+
+		p {
+			font-size: 80%;
+			width: 50vh;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		a,
+		a:hover,
+		a:visited {
+			color: red;
+			text-decoration: none;
+			font-size: 80%;
+			font-weight: bold;
+		}
+
+		.size {
+			overflow: hidden;
+
+			&>div {
+				opacity: 0;
+				position: absolute;
+
+				&:not("#sun") h2 {
+					font-size: 10px;
+				}
+			}
+
+			.object {
+				justify-content: center;
+			}
+
+			.thumb {
+				flex: none;
+				z-index: 100;
+			}
+
+			h2 {
+				font-size: 10px;
+				text-align: center;
+			}
+
+			#sun {
+				position: relative;
+				opacity: 1 !important;
+
+				.thumb {
+					position: fixed;
+					top: 10vh;
+					left: 0;
+					width: 100vw;
+					height: 100vh;
+					max-height: none;
+					z-index: -1 !important;
+					transition: 5s;
+				}
+
+				h2 {
+					position: absolute;
+					left: 50%;
+					transform: translateX(-50%);
+					font-size: 28px;
+				}
+			}
+
+			.specs {
+				display: none;
+			}
+		}
+	</style>
+	<script>
+
+		obj = document.querySelectorAll('#system > div');
+		window.addEventListener('DOMContentLoaded', init, false);
+		var kms, obj;
+		function init() {
+			obj = document.querySelectorAll('#system > div');
+			kms = [];
+			for (var i = 0; i < obj.length; i++) {
+				var h = obj[i].querySelectorAll('h3');
+				var s = h[0].innerHTML.split(' ');
+				var n = Number(s[1]);
+				kms.push(n);
+			}
+		}
+
+		setRadius = function () {
+			for (var i = 1; i < obj.length; i++) {
+				var n = (kms[i] / kms[0] * 85) + 'vh';
+				var e = obj[i].querySelector('.thumb');
+				e.style.backgroundImage = '';
+				e.style.width = n;
+				e.style.height = n;
+				e.style.background = "#fff";
+				e.style.borderRadius = "100%";
+				obj[i].style.transition = '3s';
+				obj[i].style.opacity = 1;
+				obj[i].style.left = 15 + ((i / kms.length) * 130) + "vh";
+			}
+		}
+
+		function enlargeSun() {
+			document.querySelector('#system').classList.add('size');
+			window.setTimeout(setRadius, 100);
+		}
+
+		init();
+	</script>
+</head>
+
+<body>
+	<div id="system">
+		<input type="button" style="float:right;" value="Size" onclick="enlargeSun();" />
+
+		<h1>The Solar System</h1>
+		<div id="sun">
+			<h2>The Sun</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/sun.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 696000 km</h3>
+					<h3>Distance: 0 km</h3>
+					<h3>Orbit: 0 days</h3>
+					<p>Our Sun is a 4.5 billion-year-old yellow dwarf star – a hot glowing ball of hydrogen
+						and helium – at the center of our solar system. It’s about 93 million miles (150 million
+						kilometers) from Earth and it’s our solar system’s only star. Without the Sun’s energy,
+						life as we know it could not exist on our home planet.</p>
+					<a href="https://science.nasa.gov/sun/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="mercury">
+			<h2>Mercury</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/mercury.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 2440 km</h3>
+					<h3>Distance: 58 million km</h3>
+					<h3>Orbit: 88 days</h3>
+					<p>Mercury is the smallest planet in our solar system and nearest to the Sun.
+						It's only slightly larger than Earth's Moon. From the surface of Mercury, the
+						Sun would appear more than three times as large as it does when viewed from Earth,
+						and the sunlight would be as much as seven times brighter.</p>
+					<a href="https://science.nasa.gov/mercury/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="venus">
+			<h2>Venus</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/venus.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 6052 km</h3>
+					<h3>Distance: 108 million km</h3>
+					<h3>Orbit: 225 days</h3>
+					<p>Venus is the second planet from the Sun, and our closest planetary neighbor. It's
+						the hottest planet in our solar system, and is sometimes called Earth's twin.</p>
+					<a href="https://science.nasa.gov/venus/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="earth">
+			<h2>Earth</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/earth.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 6371 km</h3>
+					<h3>Distance: 150 million km</h3>
+					<h3>Orbit: 365 days</h3>
+					<p>Earth – our home planet – is the third planet from the Sun, and the fifth largest planet.
+						It's the only place we know of inhabited by living things.</p>
+					<a href="https://science.nasa.gov/earth/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="mars">
+			<h2>Mars</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/mars.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 3390 km</h3>
+					<h3>Distance: 228 million km</h3>
+					<h3>Orbit: 687 days</h3>
+					<p>Mars – the fourth planet from the Sun – is a dusty, cold, desert world with a very thin
+						atmosphere. This dynamic planet has seasons, polar ice caps, extinct volcanoes, canyons and
+						weather.</p>
+					<a href="https://science.nasa.gov/mars/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="jupiter">
+			<h2>Jupiter</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/jupiter.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 69911 km</h3>
+					<h3>Distance: 778 million km</h3>
+					<h3>Orbit: 4333 days</h3>
+					<p>Jupiter is a world of extremes. It's the largest planet in our solar system – if it
+						were a hollow shell, 1,000 Earths could fit inside. It's also the oldest planet, forming
+						from the dust and gases left over from the Sun's formation 4.6 billion years ago. But it
+						has the shortest day in the solar system, taking about 9.9 hours to spin around once on
+						its axis.</p>
+					<a href="https://science.nasa.gov/jupiter/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="saturn">
+			<h2>Saturn</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/saturn.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 58232 km</h3>
+					<h3>Distance: 1434 million km</h3>
+					<h3>Orbit: 10756 days</h3>
+					<p>Saturn is the sixth planet from the Sun, and the second-largest planet in our solar system.</p>
+					<a href="https://science.nasa.gov/saturn/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="uranus">
+			<h2>Uranus</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/uranus.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 25362 km</h3>
+					<h3>Distance: 2871 million km</h3>
+					<h3>Orbit: 30689 days</h3>
+					<p>Uranus is the seventh planet from the Sun, and it has the third largest diameter of
+						planets in our solar system. Uranus appears to spin sideways.</p>
+					<a href="https://science.nasa.gov/uranus/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="neptune">
+			<h2>Neptune</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/neptune.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 24622 km</h3>
+					<h3>Distance: 4500 million km</h3>
+					<h3>Orbit: 60195 days</h3>
+					<p>Neptune is the eighth and most distant planet in our solar system.</p>
+					<a href="https://science.nasa.gov/neptune/facts/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+		<div id="pluto">
+			<h2>Pluto</h2>
+			<div class="object">
+				<div class="thumb" style="background-image:url('../../images/pluto.jpg');"></div>
+				<div class="specs">
+					<h3>Radius: 1188 km</h3>
+					<h3>Distance: 5906 million km</h3>
+					<h3>Orbit: 90560 days</h3>
+					<p>Pluto was once our solar system's ninth planet, but has been reclassified as a
+						dwarf planet. It's located in the Kuiper Belt.</p>
+					<a href="https://science.nasa.gov/dwarf-planets/pluto/" target="_blank">Read more ...</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
